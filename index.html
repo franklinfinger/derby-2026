@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌹 Kentucky Derby 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c8102e;
+    --rose-dark: #8B0B1E;
+    --rose-light: #f5c6ce;
+    --gold: #C9A84C;
+    --gold-light: #f0e0a8;
+    --cream: #fdf8f0;
+    --green-dark: #1B3B2F;
+    --green-mid: #2d5c47;
+    --charcoal: #1a1a1a;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--green-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bg-texture {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(200,16,46,0.06) 0%, transparent 50%),
+      repeating-linear-gradient(45deg, transparent 0px, transparent 18px, rgba(255,255,255,0.015) 18px, rgba(255,255,255,0.015) 19px);
+    background-color: var(--green-dark);
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* HEADER */
+  .header { text-align: center; padding: 36px 20px 28px; border-bottom: 1px solid rgba(201,168,76,0.3); margin-bottom: 28px; }
+  .roses-row { font-size: 28px; letter-spacing: 8px; margin-bottom: 12px; animation: sway 3s ease-in-out infinite alternate; }
+  @keyframes sway { from { letter-spacing: 6px; } to { letter-spacing: 10px; } }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 6vw, 48px); font-weight: 900; color: var(--gold); line-height: 1.1; text-shadow: 0 2px 20px rgba(201,168,76,0.3); }
+  .header h1 span { color: var(--rose-light); font-style: italic; }
+  .header-sub { font-size: 13px; color: rgba(255,255,255,0.55); letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+  .race-meta { display: flex; justify-content: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .meta-pill { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light); padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+
+  /* COUNTDOWN */
+  .countdown-bar { background: rgba(200,16,46,0.15); border: 1px solid rgba(200,16,46,0.35); border-radius: 14px; padding: 16px 20px; text-align: center; margin-bottom: 24px; }
+  .countdown-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+  .countdown-digits { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--rose-light); font-weight: 700; letter-spacing: 2px; }
+  .reveal-countdown { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 6px; }
+  .reveal-countdown.soon { color: var(--gold-light); font-weight: 600; }
+
+  /* SECTION */
+  .section-title { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 18px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+
+  /* PLAYER SELECT */
+  .player-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+  .player-card { background: rgba(255,255,255,0.04); border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden; }
+  .player-card:hover { border-color: rgba(201,168,76,0.5); background: rgba(201,168,76,0.07); transform: translateY(-2px); }
+  .player-card.active-frank { border-color: var(--rose); background: rgba(200,16,46,0.12); box-shadow: 0 0 20px rgba(200,16,46,0.2); }
+  .player-card.active-colleen { border-color: var(--gold); background: rgba(201,168,76,0.12); box-shadow: 0 0 20px rgba(201,168,76,0.2); }
+  .player-avatar { font-size: 36px; margin-bottom: 8px; }
+  .player-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: white; }
+  .player-status { font-size: 11px; margin-top: 4px; color: rgba(255,255,255,0.4); }
+  .player-card.active-frank .player-status { color: var(--rose-light); }
+  .player-card.active-colleen .player-status { color: var(--gold-light); }
+  .pick-badge { position: absolute; top: 10px; right: 10px; background: var(--gold); color: var(--charcoal); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: none; }
+
+  /* HORSE PICKER */
+  .picker-section { margin-bottom: 28px; }
+  .search-bar { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 16px; width: 100%; font-family: 'DM Sans', sans-serif; font-size: 14px; color: white; margin-bottom: 12px; outline: none; transition: border-color 0.2s; }
+  .search-bar::placeholder { color: rgba(255,255,255,0.3); }
+  .search-bar:focus { border-color: rgba(201,168,76,0.5); }
+  .horse-grid { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow-y: auto; padding-right: 4px; }
+  .horse-grid::-webkit-scrollbar { width: 4px; }
+  .horse-grid::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 4px; }
+  .horse-row { background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.2s ease; }
+  .horse-row:hover { background: rgba(255,255,255,0.08); border-color: rgba(201,168,76,0.35); transform: translateX(3px); }
+  .horse-row.my-pick-frank { background: rgba(200,16,46,0.18); border-color: var(--rose); box-shadow: 0 0 12px rgba(200,16,46,0.2); }
+  .horse-row.my-pick-colleen { background: rgba(201,168,76,0.18); border-color: var(--gold); box-shadow: 0 0 12px rgba(201,168,76,0.2); }
+  .horse-row.scratched { opacity: 0.35; cursor: not-allowed; }
+  .post-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); flex-shrink: 0; border: 1px solid rgba(255,255,255,0.12); font-family: 'Playfair Display', serif; }
+  .horse-row.my-pick-frank .post-num { background: var(--rose); color: white; border-color: var(--rose); }
+  .horse-row.my-pick-colleen .post-num { background: var(--gold); color: var(--charcoal); border-color: var(--gold); }
+  .horse-info { flex: 1; min-width: 0; }
+  .horse-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .horse-details { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .horse-odds { font-size: 13px; font-weight: 600; color: var(--gold-light); flex-shrink: 0; background: rgba(201,168,76,0.1); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(201,168,76,0.2); }
+  .scr-badge { font-size: 10px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+
+  /* STATUS PANEL */
+  .status-panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 20px 24px; margin-bottom: 24px; }
+  .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .status-box { background: rgba(255,255,255,0.03); border-radius: 14px; padding: 16px; text-align: center; border: 1.5px solid rgba(255,255,255,0.07); min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .status-box-frank { border-color: rgba(200,16,46,0.3); }
+  .status-box-colleen { border-color: rgba(201,168,76,0.3); }
+  .status-owner { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+  .status-box-frank .status-owner { color: var(--rose-light); }
+  .status-box-colleen .status-owner { color: var(--gold-light); }
+  .status-indicator { font-size: 22px; }
+  .status-text { font-size: 12px; color: rgba(255,255,255,0.4); }
+  .status-text.ready { color: #5cb85c; font-weight: 600; }
+  .status-pick-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: white; }
+
+  /* SYNC STATUS */
+  .sync-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #5cb85c; flex-shrink: 0; animation: pulse 2s infinite; }
+  .sync-dot.offline { background: #e05; animation: none; }
+  .sync-dot.loading { background: var(--gold); }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .sync-text { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  /* REVEAL OVERLAY */
+  .reveal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 100; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
+  .reveal-overlay.open { display: flex; }
+  .reveal-modal { background: var(--green-dark); border: 1px solid rgba(201,168,76,0.4); border-radius: 24px; padding: 36px 28px; width: 100%; max-width: 420px; text-align: center; animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+  @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .reveal-modal h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 30px; font-weight: 900; margin-bottom: 4px; }
+  .reveal-subtitle { color: rgba(255,255,255,0.4); font-size: 12px; margin-bottom: 28px; letter-spacing: 2px; text-transform: uppercase; }
+  .reveal-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .reveal-card { border-radius: 16px; padding: 20px 14px; }
+  .reveal-card-frank { background: rgba(200,16,46,0.2); border: 2px solid var(--rose); }
+  .reveal-card-colleen { background: rgba(201,168,76,0.15); border: 2px solid var(--gold); }
+  .reveal-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 8px; }
+  .reveal-card-frank .reveal-label { color: var(--rose-light); }
+  .reveal-card-colleen .reveal-label { color: var(--gold-light); }
+  .reveal-horse { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; color: white; line-height: 1.2; }
+  .reveal-post { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .reveal-msg { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); border-radius: 12px; padding: 14px; color: var(--gold-light); font-size: 14px; font-style: italic; margin-bottom: 16px; }
+  .reveal-close { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.6); padding: 10px 24px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; transition: all 0.2s; }
+  .reveal-close:hover { background: rgba(255,255,255,0.14); color: white; }
+
+  /* RESULT */
+  .result-section { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 24px; margin-bottom: 28px; }
+  .result-input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .result-select { flex: 1; min-width: 160px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: white; outline: none; appearance: none; cursor: pointer; }
+  .result-select option { background: #1B3B2F; }
+  .result-btn { background: linear-gradient(135deg, var(--gold), #a07a2a); color: var(--charcoal); border: none; padding: 11px 24px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .result-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(201,168,76,0.3); }
+  .result-display { margin-top: 20px; display: none; }
+  .result-display.show { display: block; }
+  .result-winner-card { background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(200,16,46,0.1)); border: 2px solid var(--gold); border-radius: 16px; padding: 22px; text-align: center; }
+  .result-winner-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--gold-light); margin-bottom: 8px; }
+  .result-winner-name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+  .result-winner-post { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+  .result-scoreboard { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .score-card { border-radius: 12px; padding: 14px 12px; text-align: center; }
+  .score-card-frank { background: rgba(200,16,46,0.15); border: 1px solid rgba(200,16,46,0.4); }
+  .score-card-colleen { background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.4); }
+  .score-card-win { border-width: 2px !important; }
+  .score-who { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 4px; }
+  .score-card-frank .score-who { color: var(--rose-light); }
+  .score-card-colleen .score-who { color: var(--gold-light); }
+  .score-pick { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: white; }
+  .score-result { font-size: 20px; margin-top: 4px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: rgba(27,59,47,0.97); border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 500; z-index: 200; transition: transform 0.3s ease; white-space: nowrap; pointer-events: none; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* FOOTER */
+  .footer { text-align: center; padding-top: 20px; font-size: 12px; color: rgba(255,255,255,0.2); }
+  .reset-btn { background: transparent; border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.3); padding: 8px 18px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 12px; cursor: pointer; margin-top: 12px; transition: all 0.2s; }
+  .reset-btn:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.6); }
+
+  /* CONFETTI */
+  .confetti-piece { position: fixed; animation: fall linear forwards; pointer-events: none; z-index: 999; }
+  @keyframes fall { from { transform: translateY(-20px) rotate(0deg); opacity: 1; } to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+  @media (max-width: 500px) {
+    .status-grid, .reveal-cards, .result-scoreboard { grid-template-columns: 1fr; }
+    .player-cards { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-texture"></div>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="roses-row">🌹 🌹 🌹</div>
+    <h1>Kentucky Derby <span>2026</span></h1>
+    <div class="header-sub">The 152nd Run for the Roses · Churchill Downs</div>
+    <div class="race-meta">
+      <span class="meta-pill">📅 May 2, 2026</span>
+      <span class="meta-pill">🕖 6:57 PM ET</span>
+      <span class="meta-pill">🏇 19 Horses Running</span>
+      <span class="meta-pill">📺 NBC / Peacock</span>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-bar">
+    <div class="countdown-label">Post Time Countdown</div>
+    <div class="countdown-digits" id="countdown">Loading...</div>
+    <div class="reveal-countdown" id="reveal-countdown-text"></div>
+  </div>
+
+  <!-- SYNC STATUS -->
+  <div class="sync-row">
+    <div class="sync-dot loading" id="sync-dot"></div>
+    <div class="sync-text" id="sync-text">Connecting to live sync...</div>
+  </div>
+
+  <!-- STEP 1: WHO ARE YOU -->
+  <div class="section-title">① Who Are You?</div>
+  <div class="player-cards">
+    <div class="player-card" id="card-frank" onclick="selectPlayer('frank')">
+      <div id="frank-badge" class="pick-badge">✓ Picked</div>
+      <div class="player-avatar">🤠</div>
+      <div class="player-name">Frank</div>
+      <div class="player-status" id="frank-card-status">Tap to pick your horse</div>
+    </div>
+    <div class="player-card" id="card-colleen" onclick="selectPlayer('colleen')">
+      <div id="colleen-badge" class="pick-badge">✓ Picked</div>
+      <div class="player-avatar">👒</div>
+      <div class="player-name">Colleen</div>
+      <div class="player-status" id="colleen-card-status">Tap to pick your horse</div>
+    </div>
+  </div>
+
+  <!-- STEP 2: PICK HORSE -->
+  <div class="picker-section" id="picker-section" style="display:none">
+    <div class="section-title">② Pick Your Horse, <span id="picker-label" style="color:white;font-style:italic"></span></div>
+    <input class="search-bar" id="search-bar" placeholder="🔍  Search by name, jockey, or trainer..." oninput="filterHorses(this.value)">
+    <div class="horse-grid" id="horse-grid"></div>
+  </div>
+
+  <!-- STATUS PANEL -->
+  <div class="status-panel">
+    <div class="section-title">③ Live Pick Status</div>
+    <div class="status-grid">
+      <div class="status-box status-box-frank">
+        <div class="status-owner">🤠 Frank</div>
+        <div class="status-indicator" id="frank-status-icon">⏳</div>
+        <div class="status-text" id="frank-status-text">Waiting for pick...</div>
+      </div>
+      <div class="status-box status-box-colleen">
+        <div class="status-owner">👒 Colleen</div>
+        <div class="status-indicator" id="colleen-status-icon">⏳</div>
+        <div class="status-text" id="colleen-status-text">Waiting for pick...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-section">
+    <div class="section-title">④ Race Result</div>
+    <div class="result-input-row">
+      <select class="result-select" id="winner-select">
+        <option value="">-- Select the winning horse --</option>
+      </select>
+      <button class="result-btn" onclick="setWinner()">🏆 Set Winner</button>
+    </div>
+    <div class="result-display" id="result-display">
+      <div class="result-winner-card">
+        <div class="result-winner-label">🏆 2026 Kentucky Derby Winner</div>
+        <div class="result-winner-name" id="result-horse-name"></div>
+        <div class="result-winner-post" id="result-horse-post"></div>
+        <div class="result-scoreboard">
+          <div class="score-card score-card-frank" id="frank-score-card">
+            <div class="score-who">🤠 Frank</div>
+            <div class="score-pick" id="frank-score-pick"></div>
+            <div class="score-result" id="frank-score-result"></div>
+          </div>
+          <div class="score-card score-card-colleen" id="colleen-score-card">
+            <div class="score-who">👒 Colleen</div>
+            <div class="score-pick" id="colleen-score-pick"></div>
+            <div class="score-result" id="colleen-score-result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>🌹 Good luck Frank & Colleen — may your horse run fast! 🌹</div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset All Picks</button>
+  </div>
+</div>
+
+<!-- REVEAL OVERLAY -->
+<div class="reveal-overlay" id="reveal-overlay">
+  <div class="reveal-modal">
+    <h2>🌹 The Big Reveal!</h2>
+    <div class="reveal-subtitle">152nd Kentucky Derby · Auto-Reveal</div>
+    <div class="reveal-cards">
+      <div class="reveal-card reveal-card-frank">
+        <div class="reveal-label">🤠 Frank</div>
+        <div class="reveal-horse" id="modal-frank-horse">—</div>
+        <div class="reveal-post" id="modal-frank-post"></div>
+      </div>
+      <div class="reveal-card reveal-card-colleen">
+        <div class="reveal-label">👒 Colleen</div>
+        <div class="reveal-horse" id="modal-colleen-horse">—</div>
+        <div class="reveal-post" id="modal-colleen-post"></div>
+      </div>
+    </div>
+    <div class="reveal-msg" id="reveal-msg"></div>
+    <button class="reveal-close" onclick="closeReveal()">✕ Close</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================
+// CONFIG
+// =====================
+const SUPABASE_URL = 'https://ueqwqfmyoslqkpyrcnup.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Aho14IrbWmSIwkNtkG9CYQ_EHkTFbWx';
+const TABLE = 'derby_picks';
+
+// Auto-reveal: 5 minutes before 6:57 PM ET = 6:52 PM ET
+const POST_TIME    = new Date('2026-05-02T18:57:00-04:00');
+const REVEAL_TIME  = new Date('2026-05-02T18:52:00-04:00');
+
+// =====================
+// HORSE DATA
+// =====================
+const HORSES = [
+  { post:1,  name:"Renegade",        jockey:"Irad Ortiz Jr.",      trainer:"Todd Pletcher",       odds:"5-1",  scratched:false },
+  { post:2,  name:"Albus",           jockey:"Manny Franco",        trainer:"Riley Mott",          odds:"30-1", scratched:false },
+  { post:3,  name:"Intrepido",       jockey:"Hector Berrios",      trainer:"Jeff Mullins",        odds:"50-1", scratched:false },
+  { post:4,  name:"Litmus Test",     jockey:"Martin Garcia",       trainer:"Bob Baffert",         odds:"50-1", scratched:false },
+  { post:5,  name:"Right to Party",  jockey:"Chris Elliott",       trainer:"Kenny McPeek",        odds:"SCR",  scratched:true  },
+  { post:6,  name:"Commandment",     jockey:"Luis Saez",           trainer:"Brad Cox",            odds:"6-1",  scratched:false },
+  { post:7,  name:"Danon Bourbon",   jockey:"Atsuya Nishimura",    trainer:"Manabu Ikezoe",       odds:"20-1", scratched:false },
+  { post:8,  name:"So Happy",        jockey:"Mike Smith",          trainer:"Mark Glatt",          odds:"6-1",  scratched:false },
+  { post:9,  name:"The Puma",        jockey:"Javier Castellano",   trainer:"Gustavo Delgado",     odds:"SCR",  scratched:true  },
+  { post:10, name:"Wonder Dean",     jockey:"Ryusei Sakai",        trainer:"Daisuke Takayanagi",  odds:"30-1", scratched:false },
+  { post:11, name:"Incredibolt",     jockey:"Jaime Torres",        trainer:"Riley Mott",          odds:"20-1", scratched:false },
+  { post:12, name:"Chief Wallabee",  jockey:"Junior Alvarado",     trainer:"Bill Mott",           odds:"8-1",  scratched:false },
+  { post:13, name:"Silent Tactic",   jockey:"Cristian Torres",     trainer:"Mark Casse",          odds:"SCR",  scratched:true  },
+  { post:14, name:"Potente",         jockey:"Juan Hernandez",      trainer:"Bob Baffert",         odds:"20-1", scratched:false },
+  { post:15, name:"Emerging Market", jockey:"Flavien Prat",        trainer:"Chad Brown",          odds:"15-1", scratched:false },
+  { post:16, name:"Pavlovian",       jockey:"Edwin Maldonado",     trainer:"Doug O'Neill",        odds:"30-1", scratched:false },
+  { post:17, name:"Six Speed",       jockey:"Brian Hernandez Jr.", trainer:"Bhupat Seemar",       odds:"50-1", scratched:false },
+  { post:18, name:"Further Ado",     jockey:"John Velazquez",      trainer:"Brad Cox",            odds:"7-1",  scratched:false },
+  { post:19, name:"Golden Tempo",    jockey:"Jose Ortiz",          trainer:"Cherie DeVaux",       odds:"30-1", scratched:false },
+  { post:20, name:"Fulleffort",      jockey:"Tyler Gaffalione",    trainer:"Brad Cox",            odds:"SCR",  scratched:true  },
+  { post:21, name:"Great White",     jockey:"Alex Achard",         trainer:"John Ennis",          odds:"50-1", scratched:false },
+  { post:22, name:"Ocelli",          jockey:"Joseph Ramos",        trainer:"D.W. Beckman",        odds:"50-1", scratched:false },
+  { post:23, name:"Robusta",         jockey:"Cristian Torres",     trainer:"Doug O'Neill",        odds:"50-1", scratched:false },
+];
+const ACTIVE = HORSES.filter(h => !h.scratched);
+
+// =====================
+// STATE
+// =====================
+let currentPlayer = null;
+let frankPick = null;
+let colleenPick = null;
+let winner = null;
+let revealed = false;
+let syncInterval = null;
+
+// =====================
+// SUPABASE HELPERS
+// =====================
+async function dbGet(id) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}&select=*`, {
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+  });
+  const data = await r.json();
+  return data && data.length > 0 ? data[0] : null;
+}
+
+async function dbUpsert(id, pick) {
+  await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates'
+    },
+    body: JSON.stringify({ id, pick })
+  });
+}
+
+async function dbDelete(id) {
+  await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {
+    method: 'DELETE',
+    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}` }
+  });
+}
+
+// =====================
+// SYNC
+// =====================
+async function syncFromDB() {
+  try {
+    const [f, c, w] = await Promise.all([
+      dbGet('frank'), dbGet('colleen'), dbGet('winner')
+    ]);
+    frankPick   = f ? f.pick : null;
+    colleenPick = c ? c.pick : null;
+    winner      = w ? w.pick : null;
+
+    updateSyncStatus(true);
+    updateStatusPanel();
+    updatePlayerCards();
+    buildHorseGrid(HORSES);
+    if (winner) showResult(winner);
+    checkAutoReveal();
+  } catch(e) {
+    updateSyncStatus(false);
+  }
+}
+
+function updateSyncStatus(ok) {
+  const dot = document.getElementById('sync-dot');
+  const txt = document.getElementById('sync-text');
+  dot.className = 'sync-dot' + (ok ? '' : ' offline');
+  txt.textContent = ok ? 'Live sync active — picks update in real time' : 'Sync offline — check connection';
+}
+
+// =====================
+// COUNTDOWN
+// =====================
+function startCountdown() {
+  function update() {
+    const now = new Date();
+    const diff = POST_TIME - now;
+    const revDiff = REVEAL_TIME - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown').textContent = "🏇 THEY'RE OFF!";
+      document.getElementById('reveal-countdown-text').textContent = '';
+    } else {
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('countdown').textContent =
+        `${h}h  ${String(m).padStart(2,'0')}m  ${String(s).padStart(2,'0')}s`;
+
+      const el = document.getElementById('reveal-countdown-text');
+      if (revDiff > 0) {
+        const rm = Math.floor(revDiff / 60000);
+        const rs = Math.floor((revDiff % 60000) / 1000);
+        el.textContent = `🔐 Picks auto-reveal in ${rm}m ${String(rs).padStart(2,'0')}s`;
+        el.className = 'reveal-countdown' + (rm < 2 ? ' soon' : '');
+      } else {
+        el.textContent = '🔓 Reveal time has passed — picks are visible!';
+        el.className = 'reveal-countdown soon';
+      }
+    }
+  }
+  update();
+  setInterval(update, 1000);
+}
+
+// =====================
+// AUTO REVEAL CHECK
+// =====================
+function checkAutoReveal() {
+  const now = new Date();
+  if (now >= REVEAL_TIME && frankPick && colleenPick && !revealed) {
+    triggerReveal();
+  }
+}
+
+function triggerReveal() {
+  if (revealed) return;
+  revealed = true;
+  const fh = HORSES.find(x => x.name === frankPick);
+  const ch = HORSES.find(x => x.name === colleenPick);
+  if (!fh || !ch) return;
+
+  document.getElementById('modal-frank-horse').textContent = fh.name;
+  document.getElementById('modal-frank-post').textContent  = `Post ${fh.post} · ${fh.odds}`;
+  document.getElementById('modal-colleen-horse').textContent = ch.name;
+  document.getElementById('modal-colleen-post').textContent  = `Post ${ch.post} · ${ch.odds}`;
+
+  document.getElementById('reveal-msg').textContent = fh.name === ch.name
+    ? `😲 You both picked the same horse! May the best bettor win!`
+    : `🌹 Two different picks — only one can be right. Good luck!`;
+
+  document.getElementById('reveal-overlay').classList.add('open');
+  fireConfetti();
+}
+
+function closeReveal() {
+  document.getElementById('reveal-overlay').classList.remove('open');
+}
+
+// =====================
+// PLAYER SELECT
+// =====================
+function selectPlayer(player) {
+  currentPlayer = player;
+  document.getElementById('card-frank').className   = 'player-card' + (player==='frank'   ? ' active-frank'   : '');
+  document.getElementById('card-colleen').className = 'player-card' + (player==='colleen' ? ' active-colleen' : '');
+  document.getElementById('picker-section').style.display = 'block';
+  document.getElementById('picker-label').textContent = player === 'frank' ? 'Frank 🤠' : 'Colleen 👒';
+  document.getElementById('search-bar').value = '';
+  buildHorseGrid(HORSES);
+  document.getElementById('picker-section').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// =====================
+// HORSE GRID
+// =====================
+function buildHorseGrid(list) {
+  const grid = document.getElementById('horse-grid');
+  grid.innerHTML = '';
+  list.forEach(h => {
+    const isMyPick = currentPlayer === 'frank'
+      ? frankPick === h.name
+      : currentPlayer === 'colleen'
+      ? colleenPick === h.name
+      : false;
+
+    const cls = 'horse-row'
+      + (h.scratched ? ' scratched' : '')
+      + (isMyPick && currentPlayer === 'frank'   ? ' my-pick-frank'   : '')
+      + (isMyPick && currentPlayer === 'colleen' ? ' my-pick-colleen' : '');
+
+    const div = document.createElement('div');
+    div.className = cls;
+    div.innerHTML = `
+      <div class="post-num">${h.post}</div>
+      <div class="horse-info">
+        <div class="horse-name">${h.name}${h.scratched ? ' <span style="font-size:11px;opacity:0.5">(SCR)</span>' : ''}</div>
+        <div class="horse-details">J: ${h.jockey} · T: ${h.trainer}</div>
+      </div>
+      ${h.scratched
+        ? `<span class="scr-badge">SCRATCHED</span>`
+        : `<span class="horse-odds">${h.odds}</span>`}
+    `;
+    if (!h.scratched) div.onclick = () => pickHorse(h);
+    grid.appendChild(div);
+  });
+}
+
+function filterHorses(q) {
+  q = q.toLowerCase();
+  buildHorseGrid(HORSES.filter(h =>
+    h.name.toLowerCase().includes(q) ||
+    h.jockey.toLowerCase().includes(q) ||
+    h.trainer.toLowerCase().includes(q) ||
+    String(h.post).includes(q)
+  ));
+}
+
+// =====================
+// PICK
+// =====================
+async function pickHorse(horse) {
+  if (!currentPlayer || horse.scratched) return;
+
+  if (currentPlayer === 'frank')   frankPick   = horse.name;
+  else                             colleenPick = horse.name;
+
+  showToast(`✅ ${horse.name} locked in for ${currentPlayer === 'frank' ? 'Frank 🤠' : 'Colleen 👒'}!`);
+  buildHorseGrid(HORSES);
+  updatePlayerCards();
+  updateStatusPanel();
+
+  // Save to Supabase
+  try {
+    await dbUpsert(currentPlayer, horse.name);
+  } catch(e) {
+    showToast('⚠️ Sync error — retrying...');
+  }
+
+  checkAutoReveal();
+}
+
+// =====================
+// UI UPDATES
+// =====================
+function updatePlayerCards() {
+  const fb = document.getElementById('frank-badge');
+  const cb = document.getElementById('colleen-badge');
+  const fs = document.getElementById('frank-card-status');
+  const cs = document.getElementById('colleen-card-status');
+
+  fb.style.display = frankPick   ? 'block' : 'none';
+  cb.style.display = colleenPick ? 'block' : 'none';
+
+  // Only show pick name to the current player, others see "Locked 🔒"
+  if (frankPick) {
+    fs.textContent = currentPlayer === 'frank' ? frankPick : 'Locked 🔒';
+  } else {
+    fs.textContent = 'Tap to pick your horse';
+  }
+  if (colleenPick) {
+    cs.textContent = currentPlayer === 'colleen' ? colleenPick : 'Locked 🔒';
+  } else {
+    cs.textContent = 'Tap to pick your horse';
+  }
+}
+
+function updateStatusPanel() {
+  const now = new Date();
+  const revealed_now = now >= REVEAL_TIME;
+
+  // Frank
+  const fi = document.getElementById('frank-status-icon');
+  const ft = document.getElementById('frank-status-text');
+  if (frankPick) {
+    fi.textContent = revealed_now ? '🏇' : '🔒';
+    ft.className   = 'status-text ready';
+    ft.textContent = revealed_now ? frankPick : 'Pick locked in!';
+  } else {
+    fi.textContent = '⏳';
+    ft.className   = 'status-text';
+    ft.textContent = 'Waiting for pick...';
+  }
+
+  // Colleen
+  const ci = document.getElementById('colleen-status-icon');
+  const ct = document.getElementById('colleen-status-text');
+  if (colleenPick) {
+    ci.textContent = revealed_now ? '🏇' : '🔒';
+    ct.className   = 'status-text ready';
+    ct.textContent = revealed_now ? colleenPick : 'Pick locked in!';
+  } else {
+    ci.textContent = '⏳';
+    ct.className   = 'status-text';
+    ct.textContent = 'Waiting for pick...';
+  }
+}
+
+// =====================
+// WINNER / RESULT
+// =====================
+function buildWinnerSelect() {
+  const sel = document.getElementById('winner-select');
+  ACTIVE.forEach(h => {
+    const opt = document.createElement('option');
+    opt.value = h.name;
+    opt.textContent = `#${h.post} ${h.name} (${h.odds})`;
+    sel.appendChild(opt);
+  });
+}
+
+async function setWinner() {
+  const sel = document.getElementById('winner-select');
+  const w = sel.value;
+  if (!w) return;
+  winner = w;
+  await dbUpsert('winner', w);
+  showResult(w);
+  fireConfetti();
+}
+
+function showResult(w) {
+  const h = HORSES.find(x => x.name === w);
+  if (!h) return;
+  document.getElementById('result-horse-name').textContent = h.name;
+  document.getElementById('result-horse-post').textContent = `Post ${h.post} · ${h.jockey} / ${h.trainer}`;
+  document.getElementById('winner-select').value = w;
+
+  const fw = frankPick   === w;
+  const cw = colleenPick === w;
+
+  document.getElementById('frank-score-pick').textContent   = frankPick   || '—';
+  document.getElementById('frank-score-result').textContent = fw ? '🏆 WON!' : (frankPick   ? '😢' : '—');
+  document.getElementById('frank-score-card').className     = 'score-card score-card-frank'   + (fw ? ' score-card-win' : '');
+
+  document.getElementById('colleen-score-pick').textContent   = colleenPick || '—';
+  document.getElementById('colleen-score-result').textContent = cw ? '🏆 WON!' : (colleenPick ? '😢' : '—');
+  document.getElementById('colleen-score-card').className     = 'score-card score-card-colleen' + (cw ? ' score-card-win' : '');
+
+  document.getElementById('result-display').classList.add('show');
+}
+
+// =====================
+// TOAST
+// =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// =====================
+// CONFETTI
+// =====================
+function fireConfetti() {
+  const colors = ['#C9A84C','#c8102e','#ffffff','#f0e0a8','#2d5c47'];
+  for (let i = 0; i < 80; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}vw; top:-10px;
+      width:${Math.random()*8+5}px; height:${Math.random()*8+5}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-duration:${Math.random()*2+1.5}s;
+      animation-delay:${Math.random()*0.8}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+// =====================
+// RESET
+// =====================
+async function resetAll() {
+  if (!confirm('Reset ALL picks? This clears both phones.')) return;
+  await Promise.all([dbDelete('frank'), dbDelete('colleen'), dbDelete('winner')]);
+  frankPick = colleenPick = winner = null;
+  revealed = false;
+  currentPlayer = null;
+  document.getElementById('card-frank').className   = 'player-card';
+  document.getElementById('card-colleen').className = 'player-card';
+  document.getElementById('picker-section').style.display = 'none';
+  document.getElementById('result-display').classList.remove('show');
+  document.getElementById('winner-select').value = '';
+  updatePlayerCards();
+  updateStatusPanel();
+  buildHorseGrid(HORSES);
+  showToast('🔄 All picks reset!');
+}
+
+// =====================
+// INIT
+// =====================
+async function init() {
+  buildWinnerSelect();
+  buildHorseGrid(HORSES);
+  startCountdown();
+  await syncFromDB();
+  // Poll every 5 seconds for live sync
+  syncInterval = setInterval(syncFromDB, 5000);
+}
+
+init();
+</script>
+</body>
+</html>
